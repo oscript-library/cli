@@ -1,0 +1,18 @@
+name: Тестирование
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Вместо default (1.8.3 из packagedef) указана 1.9.2: более ранние версии не поддерживает semver,
+        # который устанавливается вместе с reflector
+        oscript_version: ['1.9.2', 'stable', 'dev']
+    uses: autumn-library/workflows/.github/workflows/test.yml@v1
+    with:
+      oscript_version: ${{ matrix.oscript_version }}
